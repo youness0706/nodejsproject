@@ -1,0 +1,13 @@
+<%- include('partials/header', { title: 'Articles List' }) %>
+<ul>
+  <% for (let article of articles) { %>
+    <li>
+      <strong><a href="/article/<%= article._id %>"><%= article.title %></a></strong> - <%= article.content %>
+      <form action="/del/<%= article._id %>" method="post" style="display:inline;">
+        <button type="submit">Delete</button>
+      </form>
+    </li>
+  <% } %>
+</ul>
+
+<%- include('partials/footer') %>

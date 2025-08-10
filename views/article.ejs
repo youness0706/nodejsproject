@@ -1,0 +1,9 @@
+<%- include('partials/header', { title: article.title }) %>
+    <h1><%= article.title %></h1>
+    <a href="/article/edit/<%= article._id %>">Edit Article</a>
+    <form method="post" action="/del/<%= article._id %>">
+        <button type="submit">Delete Article</button>
+    </form>
+    <p><%= article.content %></p>
+    <span>Author: <%= article.author %></span>
+<%- include('partials/footer') %>
